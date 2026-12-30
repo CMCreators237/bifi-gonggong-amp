@@ -35,7 +35,7 @@ jobs:
         shard: [0, 1]
     env:
       RUN_ID: ${{ inputs.run_id }}
-      DURATION_MS: ${{ fromJSON(inputs.duration_sec) * 1000 }}
+      DURATION_MS: ${{ format('{0}000', inputs.duration_sec) }}
       CONCURRENCY: ${{ inputs.concurrency }}
       EGRESS_MODE: ${{ inputs.egress_mode }}
     steps:
